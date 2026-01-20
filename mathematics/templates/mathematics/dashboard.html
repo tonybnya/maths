@@ -1,0 +1,97 @@
+{% extends 'mathematics/base.html' %}
+
+{% block title %}Dashboard - Maths App{% endblock %}
+
+{% block content %}
+<div class="mb-6">
+    <div class="flex justify-between items-center">
+        <h2 class="text-2xl font-bold text-gray-900">Your Calculations</h2>
+        <a href="{% url 'mathematics:create' %}" class="bg-gray-900 text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition duration-200">
+            New Calculation
+        </a>
+    </div>
+</div>
+
+<!-- Search and Filter -->
+<div class="bg-white shadow rounded-lg p-4 mb-6">
+    <form method="get" class="flex flex-wrap gap-4">
+        <div class="flex-1 min-w-0">
+            <input type="text" name="search" value="{{ search_query }}" placeholder="Search calculations..." 
+                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-900 focus:border-transparent">
+        </div>
+        <div>
+            <select name="operation" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-gray-900 focus:border-transparent">
+                <option value="">All Operations</option>
+                {% for op_value, op_label in operations %}
+                    <option value="{{ op_value }}" {% if operation_filter == op_value %}selected{% endif %}>{{ op_label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="bg-gray-900 text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition duration-200">
+            Search
+        </button>
+    </form>
+</div>
+
+<!-- Calculations List -->
+{% if calculations %}
+    <div class="bg-white shadow rounded-lg overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Operation</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Calculation</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Result</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="bg-white divide-y divide-gray-200">
+                    {% for calc in calculations %}
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">
+                                    {{ calc.get_operation_display }}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                                {% if calc.operation == 'add' %}{{ calc.operand1 }} + {{ calc.operand2 }}{% endif %}
+                                {% if calc.operation == 'subtract' %}{{ calc.operand1 }} - {{ calc.operand2 }}{% endif %}
+                                {% if calc.operation == 'multiply' %}{{ calc.operand1 }} × {{ calc.operand2 }}{% endif %}
+                                {% if calc.operation == 'divide' %}{{ calc.operand1 }} ÷ {{ calc.operand2 }}{% endif %}
+                                {% if calc.operation == 'power' %}{{ calc.operand1 }}^{{ calc.operand2 }}{% endif %}
+                                {% if calc.operation == 'sqrt' %}√{{ calc.operand1 }}{% endif %}
+                                {% if calc.operation == 'lcm' %}LCM({{ calc.operand1 }}, {{ calc.operand2 }}){% endif %}
+                                {% if calc.operation == 'gcd' %}GCD({{ calc.operand1 }}, {{ calc.operand2 }}){% endif %}
+                                {% if calc.operation == 'prime_factors' %}PF({{ calc.operand1 }}){% endif %}
+                                {% if calc.operation == 'is_prime' %}Prime?({{ calc.operand1 }}){% endif %}
+                                {% if calc.operation == 'factorial' %}{{ calc.operand1|floatformat:0 }}!{% endif %}
+                                {% if calc.operation == 'fibonacci' %}F({{ calc.operand1|floatformat:0 }}){% endif %}
+                                {% if calc.operation == 'fibonacci_sequence' %}Fib Seq({{ calc.operand1|floatformat:0 }}){% endif %}
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                {{ calc.result }}
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                {{ calc.created_at|date:"M d, Y H:i" }}
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                <a href="{% url 'documents:export_pdf' calc.id %}" class="text-gray-600 hover:text-gray-900 mr-3">Export PDF</a>
+                                <a href="{% url 'mathematics:delete' calc.id %}" class="text-red-600 hover:text-red-900" onclick="return confirm('Are you sure?')">Delete</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% else %}
+    <div class="bg-white shadow rounded-lg p-8 text-center">
+        <p class="text-gray-600 mb-4">No calculations found.</p>
+        <a href="{% url 'mathematics:create' %}" class="bg-gray-900 text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition duration-200">
+            Create Your First Calculation
+        </a>
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maths App - Advanced Mathematical Calculations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-xl font-semibold text-gray-900">Maths App</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="{% url 'accounts:login' %}" class="text-gray-600 hover:text-gray-900">Login</a>
+                    <a href="{% url 'accounts:signup' %}" class="bg-gray-900 text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition duration-200">
+                        Sign Up
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-br from-gray-900 to-gray-700 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                    Advanced Mathematical Calculations
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 text-gray-300">
+                    Perform complex calculations with ease. Store, export, and analyze your mathematical work.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="{% url 'accounts:signup' %}" class="bg-white text-gray-900 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-200">
+                        Get Started Free
+                    </a>
+                    <a href="#features" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-gray-900 transition duration-200">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Powerful Features</h2>
+                <p class="text-xl text-gray-600">Everything you need for advanced mathematical calculations</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Basic Operations -->
+                <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition duration-200">
+                    <div class="text-gray-900 mb-4">
+                        <i class="fas fa-calculator text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Basic Operations</h3>
+                    <p class="text-gray-600">Addition, subtraction, multiplication, division, power, and square root calculations.</p>
+                </div>
+
+                <!-- Advanced Functions -->
+                <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition duration-200">
+                    <div class="text-gray-900 mb-4">
+                        <i class="fas fa-brain text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Advanced Functions</h3>
+                    <p class="text-gray-600">LCM, GCD, prime factors, prime checking, factorial, and Fibonacci sequences.</p>
+                </div>
+
+                <!-- Data Storage -->
+                <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition duration-200">
+                    <div class="text-gray-900 mb-4">
+                        <i class="fas fa-database text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Data Storage</h3>
+                    <p class="text-gray-600">Save all your calculations with descriptions and search through your history.</p>
+                </div>
+
+                <!-- PDF Export -->
+                <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition duration-200">
+                    <div class="text-gray-900 mb-4">
+                        <i class="fas fa-file-pdf text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">PDF Export</h3>
+                    <p class="text-gray-600">Export individual calculations as professional PDF reports for documentation.</p>
+                </div>
+
+                <!-- Search & Filter -->
+                <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition duration-200">
+                    <div class="text-gray-900 mb-4">
+                        <i class="fas fa-search text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Search & Filter</h3>
+                    <p class="text-gray-600">Quickly find calculations with powerful search and filtering capabilities.</p>
+                </div>
+
+                <!-- Modern UI -->
+                <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-xl transition duration-200">
+                    <div class="text-gray-900 mb-4">
+                        <i class="fas fa-palette text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Modern UI</h3>
+                    <p class="text-gray-600">Clean, intuitive interface with responsive design for all devices.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Operations Showcase -->
+    <section class="py-20 bg-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Supported Operations</h2>
+                <p class="text-xl text-gray-600">From basic arithmetic to advanced mathematical functions</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-900">Basic Arithmetic</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-plus text-gray-400 mr-2"></i> Addition</li>
+                        <li><i class="fas fa-minus text-gray-400 mr-2"></i> Subtraction</li>
+                        <li><i class="fas fa-times text-gray-400 mr-2"></i> Multiplication</li>
+                        <li><i class="fas fa-divide text-gray-400 mr-2"></i> Division</li>
+                        <li><i class="fas fa-superscript text-gray-400 mr-2"></i> Power/Exponent</li>
+                        <li><i class="fas fa-square-root-alt text-gray-400 mr-2"></i> Square Root</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg shadow">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-900">Advanced Functions</h3>
+                    <ul class="space-y-2 text-gray-600">
+                        <li><i class="fas fa-link text-gray-400 mr-2"></i> LCM (Least Common Multiple)</li>
+                        <li><i class="fas fa-unlink text-gray-400 mr-2"></i> GCD (Greatest Common Divisor)</li>
+                        <li><i class="fas fa-chart-pie text-gray-400 mr-2"></i> Prime Factorization</li>
+                        <li><i class="fas fa-check-circle text-gray-400 mr-2"></i> Prime Number Check</li>
+                        <li><i class="fas fa-exclamation text-gray-400 mr-2"></i> Factorial</li>
+                        <li><i class="fas fa-wave-square text-gray-400 mr-2"></i> Fibonacci Numbers</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Start Calculating?</h2>
+            <p class="text-xl mb-8 text-gray-300">Join thousands of users performing advanced mathematical calculations</p>
+            <a href="{% url 'accounts:signup' %}" class="bg-white text-gray-900 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-200">
+                Create Your Free Account
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <p>&copy; 2026 Maths App. Advanced mathematical calculations made simple.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

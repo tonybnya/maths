@@ -1,0 +1,105 @@
+{% extends 'mathematics/base.html' %}
+
+{% block title %}New Calculation - Maths App{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+    <div class="bg-white shadow-lg rounded-lg p-8">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">New Calculation</h2>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <div class="mb-4">
+                <label for="{{ form.operation.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                    Operation
+                </label>
+                {{ form.operation }}
+                {% if form.operation.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ form.operation.errors.0 }}</p>
+                {% endif %}
+            </div>
+            
+            <div class="mb-4">
+                <label for="{{ form.operand1.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                    First Operand
+                </label>
+                {{ form.operand1 }}
+                {% if form.operand1.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ form.operand1.errors.0 }}</p>
+                {% endif %}
+            </div>
+            
+            <div class="mb-4" id="operand2-field">
+                <label for="{{ form.operand2.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                    Second Operand
+                </label>
+                {{ form.operand2 }}
+                {% if form.operand2.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ form.operand2.errors.0 }}</p>
+                {% endif %}
+                <p class="mt-1 text-sm text-gray-500" id="operand2-help">Required for most operations</p>
+            </div>
+            
+            <div class="mb-6">
+                <label for="{{ form.description.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
+                    Description
+                </label>
+                {{ form.description }}
+                {% if form.description.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ form.description.errors.0 }}</p>
+                {% endif %}
+            </div>
+            
+            <div class="flex gap-4">
+                <button type="submit" class="flex-1 bg-gray-900 text-white py-2 px-4 rounded-lg hover:bg-gray-800 transition duration-200">
+                    Calculate
+                </button>
+                <a href="{% url 'mathematics:dashboard' %}" class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300 transition duration-200 text-center">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const operationSelect = document.getElementById('{{ form.operation.id_for_label }}');
+    const operand2Field = document.getElementById('operand2-field');
+    const operand2Input = document.getElementById('{{ form.operand2.id_for_label }}');
+    const operand2Help = document.getElementById('operand2-help');
+    
+    function updateOperand2Field() {
+        const operation = operationSelect.value;
+        
+        // Operations that don't need second operand
+        const singleOperandOps = ['sqrt', 'prime_factors', 'is_prime', 'factorial', 'fibonacci', 'fibonacci_sequence'];
+        
+        if (singleOperandOps.includes(operation)) {
+            operand2Field.style.display = 'none';
+            operand2Input.required = false;
+        } else {
+            operand2Field.style.display = 'block';
+            operand2Input.required = true;
+            
+            // Update help text based on operation
+            const helpTexts = {
+                'add': 'Number to add (default: 0)',
+                'subtract': 'Number to subtract (default: 0)',
+                'multiply': 'Multiplier (default: 1)',
+                'divide': 'Divisor (required)',
+                'power': 'Exponent (default: 2)',
+                'lcm': 'Second number for LCM',
+                'gcd': 'Second number for GCD'
+            };
+            
+            operand2Help.textContent = helpTexts[operation] || 'Required for this operation';
+        }
+    }
+    
+    operationSelect.addEventListener('change', updateOperand2Field);
+    updateOperand2Field();
+});
+</script>
+{% endblock %}

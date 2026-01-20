@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found - Maths App</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center">
+    <div class="max-w-md mx-auto text-center px-4">
+        <div class="mb-8">
+            <div class="text-6xl md:text-8xl font-bold text-gray-900 mb-4">
+                404
+            </div>
+            <div class="text-2xl font-semibold text-gray-700 mb-2">
+                Page Not Found
+            </div>
+            <p class="text-gray-600 mb-8">
+                The page you're looking for doesn't exist or has been moved.
+            </p>
+        </div>
+        
+        <div class="space-y-4">
+            <a href="{% url 'landing:home' %}" class="inline-block bg-gray-900 text-white px-6 py-3 rounded-lg hover:bg-gray-800 transition duration-200">
+                <i class="fas fa-home mr-2"></i>
+                Go Home
+            </a>
+            
+            <div class="text-gray-500">
+                or
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="{% url 'accounts:login' %}" class="text-gray-600 hover:text-gray-900">
+                    <i class="fas fa-sign-in-alt mr-2"></i>
+                    Login
+                </a>
+                <a href="{% url 'accounts:signup' %}" class="text-gray-600 hover:text-gray-900">
+                    <i class="fas fa-user-plus mr-2"></i>
+                    Sign Up
+                </a>
+            </div>
+        </div>
+        
+        <div class="mt-12 text-gray-400 text-sm">
+            <i class="fas fa-calculator mr-2"></i>
+            Maths App - Advanced Mathematical Calculations
+        </div>
+    </div>
+</body>
+</html>
